@@ -26,12 +26,12 @@ const manualConteudo = document.getElementById('manual-conteudo');
 
 let ultimoEstadoAnunciado = "";
 
-// Mecânica do Manual Retrátil
+// Mecânica do Manual Retrátil (CORRIGIDA)
 btnManual.addEventListener('click', () => {
     let aberto = btnManual.getAttribute('aria-expanded') === 'true';
     btnManual.setAttribute('aria-expanded', !aberto);
-    if (manualConteudo.style.maxHeight) {
-        manualConteudo.style.maxHeight = null;
+    if (manualConteudo.style.maxHeight && manualConteudo.style.maxHeight !== "0px") {
+        manualConteudo.style.maxHeight = "0px";
     } else {
         manualConteudo.style.maxHeight = manualConteudo.scrollHeight + "px";
     }
@@ -70,7 +70,7 @@ btnFalha.addEventListener('click', () => {
 function emitirAlertaVoz(mensagem) {
     if (ultimoEstadoAnunciado !== mensagem) {
         anuncioAcessivel.innerText = mensagem;
-        ultimoEstadoAnunciado = mensagem;
+        ultimoEstadoAnunciado = message = mensagem;
     }
 }
 
@@ -90,7 +90,7 @@ function drawComponentes(calculos) {
     ctx.font = '11px Arial'; ctx.fillText(`${vFonte}V`, 48, 158);
 
     if (modo === 'SERIE') {
-        const caminhosX =; // Coordenadas X dos resistores superiores
+        const caminhosX = [180, 300, 420]; // CORRIGIDO: Posições dos resistores em série
         caminhosX.forEach((x, i) => {
             let estaComDefeito = (i === 1 && r2DefeitoAberto);
             ctx.strokeStyle = estaComDefeito ? '#ef4444' : '#38bdf8'; ctx.lineWidth = 2;
@@ -103,7 +103,7 @@ function drawComponentes(calculos) {
             ctx.fillStyle = '#f59e0b'; ctx.fillText(`${calculos.v[i].toFixed(2)}V`, x-15, 76);
         });
     } else {
-        const caminhosX =; // Coordenadas X das colunas paralelas
+        const caminhosX = [200, 360, 480]; // CORRIGIDO: Posições dos ramos em paralelo
         caminhosX.forEach((x, i) => {
             let estaComDefeito = (i === 1 && r2DefeitoAberto);
             ctx.strokeStyle = estaComDefeito ? '#ef4444' : '#38bdf8'; ctx.lineWidth = 2;
@@ -119,7 +119,7 @@ function drawComponentes(calculos) {
 
 function processarMalha() {
     let req = 0, iTotal = 0;
-    let vComponentes =, iRamos =;
+    let vComponentes = [], iRamos = [];
     let r2Efetivo = r2DefeitoAberto ? 999999999 : r2; 
 
     if (modo === 'SERIE') {
@@ -213,13 +213,14 @@ function loop() {
                 x = 60 + pos; y = 40;
             } else if (pos >= 140 && pos < 600) { 
                 let ramo = idx % 3;
-                const ramificacoesX =;
+                const ramificacoesX = [200, 360, 480]; // CORRIGIDO: Posições dos fios verticais
                 x = ramificacoesX[ramo];
                 
                 let vRamo = (ramo === 1 && r2DefeitoAberto) ? 0 : (calc.iRamos[ramo] / calc.iTotal);
                 y = 40 + ((pos - 140) * vRamo);
                 if (y > 200) y = 200;
             } else {
+
                 x = 540 - (pos - 600); if(x < 60) x = 60; y = 200;
             }
           if(y >= 40 && y <= 200 && x >= 60 && x <= 540) {     
