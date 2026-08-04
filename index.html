@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 3: Leis de Kirchhoff e Análise de Circuitos</title>
+    <link rel="stylesheet" href="style_modulo3.css">
+</head>
+<body>
+
+<!-- Área oculta para leitores de tela anunciarem mudanças críticas -->
+<div id="anuncio-acessivel" class="sr-only" aria-live="polite"></div>
+
+<div class="container">
+    <!-- Manual Integrado Retrátil -->
+    <div class="manual-container">
+        <button id="btn-manual" class="btn-manual-toggle" aria-expanded="false" aria-controls="manual-conteudo">📘 ABRE / FECHA MANUAL DE INSTRUÇÕES</button>
+        <div id="manual-conteudo" class="manual-texto">
+            <h3>Manual do Usuário - Laboratório Kirchhoff</h3>
+            <p><strong>Objetivo:</strong> Compreender a distribuição de tensões e correntes através das Leis de Kirchhoff.</p>
+            <p><strong>Navegação:</strong> Todos os controles podem ser operados por teclado usando as teclas Tab e Setas Direcionais.</p>
+            <ul>
+                <li>Use o seletor <strong>"Topologia do Circuito"</strong> para alternar entre as leis LKT (Série) e LKC (Paralelo).</li>
+                <li>Modifique os controles deslizantes (Sliders) para alterar a força da fonte ($V_F$) e os valores ôhmicos de cada resistor.</li>
+                <li><strong>Simulação de Defeitos:</strong> Use o botão "Simular Falha" para abrir o circuito no Resistor 2. Observe o comportamento das grandezas como um técnico de manutenção faria na bancada.</li>
+                <li>Consulte o <strong>Quadro Analítico</strong> e o <strong>Quadro Matemático</strong> para obter as comprovações físicas exatas.</li>
+            </ul>
+        </div>
+    </div>
+
+    <h1>Bancada Virtual: Verificação Prática das Leis de Kirchhoff</h1>
+    
+    <div class="grid">
+        <!-- Coluna de Controles -->
+        <main class="card controles">
+            <h2>1. Configuração do Circuito</h2>
+            
+            <label for="tipo-associacao">Topologia do Circuito:</label>
+            <select id="tipo-associacao">
+                <option value="SERIE">Circuito em Série (Foco na LKT)</option>
+                <option value="PARALELO">Circuito em Paralelo (Foco na LKC)</option>
+            </select>
+
+            <label for="slider-v">Tensão da Fonte ($V_F$): <span id="txt-v">12</span> V</label>
+            <input type="range" id="slider-v" min="2" max="24" step="1" value="12" aria-valuemin="2" aria-valuemax="24" aria-valuenow="12">
+
+            <label for="slider-r1">Resistor 1 ($R_1$): <span id="txt-r1">100</span> &Omega;</label>
+            <input type="range" id="slider-r1" min="10" max="500" step="10" value="100">
+
+            <label for="slider-r2">Resistor 2 ($R_2$): <span id="txt-r2">220</span> &Omega;</label>
+            <input type="range" id="slider-r2" min="10" max="500" step="10" value="220">
+
+            <label for="slider-r3">Resistor 3 ($R_3$): <span id="txt-r3">330</span> &Omega;</label>
+            <input type="range" id="slider-r3" min="10" max="500" step="10" value="330">
+
+            <h2>2. Análise de Falhas (Manutenção)</h2>
+            <button id="btn-falha" class="btn-defaito">Injetar Defeito: Abrir R2</button>
+
+            <div class="status-container" role="region" aria-label="Painel de Mediçõe">
+                <h3>Painel Analítico de Grandezas</h3>
+                <p>Resistência Equivalente ($R_{eq}$): <span id="val-req" class="medidor">0.00 &Omega;</span></p>
+                <p>Corrente Total ($I_T$): <span id="val-itotal" class="medidor">0.00 mA</span></p>
+                <p>Status do Circuito: <span id="val-status" class="badge badge-normal">Normal</span></p>
+            </div>
+        </main>
+
+        <!-- Coluna Visual do Circuito -->
+        <section class="circuito-view" aria-label="Área Gráfica do Circuito">
+            <h2 class="legenda-canvas">Distribuição de Corrente e Tensão nos Componentes</h2>
+            
+            <canvas id="canvasCircuito" width="600" height="240" role="img" aria-label="Diagrama esquemático dinâmico do circuito elétrico.">
+                <p id="canvas-fallback">Carregando dados acessíveis do circuito...</p>
+            </canvas>
+            
+            <h2 class="legenda-canvas espaco-topo">Comprovação das Leis de Kirchhoff</h2>
+            <div id="quadro-matematico" class="quadro-dados" role="region" aria-label="Equações Matemáticas"></div>
+        </section>
+    </div>
+
+    <!-- Roteiro de Aula Prática -->
+    <div class="card roteiro">
+        <h2>Roteiro de Desafios Práticos: Módulo 3</h2>
+        <ol>
+            <li><strong>Comprovação da LKT (Circuito Série):</strong> Selecione o circuito em Série. Some os valores das três quedas de tensão ($V_1 + V_2 + V_3$) exibidas no circuito. O resultado é exatamente igual à tensão da fonte? Altere o slider de $V_F$ e confirme a lei.</li>
+            <li><strong>Comprovação da LKC (Circuito Paralelo):</strong> Mude para o circuito em Paralelo. Observe o medidor de Corrente Total ($I_T$). Agora some a corrente que passa em cada um dos três ramos ($I_1 + I_2 + I_3$). O que a Lei de Kirchhoff das Correntes diz sobre os nós elétricos neste caso?</li>
+            <li><strong>O Desafio do Técnico de Manutenção (Circuito Aberto):</strong> Com o circuito em <strong>Série</strong> ativo, clique em <strong>"Injetar Defeito: Abrir R2"</strong>. O que acontece com o fluxo de elétrons azuis? O que o voltímetro marca em cima de $R_2$ agora? Explique por que um componente aberto "segura" toda a tensão da fonte sozinho.</li>
+            <li><strong>Falha no Circuito Paralelo:</strong> Com o defeito em $R_2$ ainda ativo, mude a chave para o modo <strong>Paralelo</strong>. O circuito inteiro parou de funcionar ou apenas o setor de $R_2$? Qual a vantagem das instalações elétricas residenciais usarem essa topologia?</li>
+        </ol>
+    </div>
+</div>
+
+<script src="script_modulo3.js"></script>
+</body>
+</html>
